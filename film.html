@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Film & TV | Ivan Abogado</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbit&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/music.css">
+    <link rel="stylesheet" href="css/film.css">
+</head>
+<body>
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+    <div id="p5-container"></div>
+
+    <div class="content-layer">
+        <!-- Navigation -->
+        <nav>
+            <div class="container">
+                <a href="index.html" class="logo">IVAN ABOGADO</a>
+                <div class="nav-links">
+                    <a href="index.html#about">About</a>
+                    <a href="index.html#work">Work</a>
+                    <a href="index.html#skills">Skills</a>
+                    <a href="index.html#contact">Contact</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="music-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="fade-in">Film & Television</h1>
+                    <!-- TODO: replace with your own subtitle -->
+                    <p class="subtitle fade-in">Multimedia storytelling and content creation</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filmography (same reel as index.html) -->
+        <div class="project-showcase" id="filmography">
+            <div class="showcase-header">
+                <h3 class="fade-in">Filmography</h3>
+                <span class="scroll-hint fade-in">Drag to explore</span>
+            </div>
+            <div class="showcase-track">
+                <a href="https://www.netflix.com/browse" target="_blank" class="showcase-card fade-in">
+                    <img src="https://m.media-amazon.com/images/M/MV5BOThlZGVmMmItOTNhZi00MzYzLTgyNTktODQ5MDM5MTNkNWUyXkEyXkFqcGc@._V1_FMjpg_UY4096_.jpg" alt="Disco Ibiza Locomia" loading="lazy">
+                    <div class="showcase-card-content">
+                        <h4>Disco Ibiza Locomia</h4>
+                        <p>Feature Film — Netflix</p>
+                        <span class="role">Re-recording Mixer</span>
+                    </div>
+                </a>
+                <a href="https://www.netflix.com/watch/80235267?trackId=284616272&tctx=0%2C0%2C54cb1ae9-93f4-4388-b9e2-710e2155d249%2C54cb1ae9-93f4-4388-b9e2-710e2155d249%7C%3DeyJwYWdlSWQiOiI1N2I2MGMxMS05M2Y2LTQzNGEtOGZiZS05YWVjMmI5YTAwZTgvMS8vZGFuY2Ugb2YgLzAvMCIsImxvY2FsU2VjdGlvbklkIjoiMiJ9%2C%2C%2C%2CtitlesResults%2C%2CVideo%3A80235267%2CdetailsPagePlayButton" target="_blank" class="showcase-card fade-in">
+                    <img src="https://m.media-amazon.com/images/M/MV5BNDQ4NzdmMjItOGNkZi00ODlmLTk0YjYtYTNmMjgwYzk3NjkxXkEyXkFqcGc@._V1_.jpg" alt="Dance of the 41" loading="lazy">
+                    <div class="showcase-card-content">
+                        <h4>Dance of the 41</h4>
+                        <p>Feature Film — Netflix</p>
+                        <span class="role">Sound Designer</span>
+                    </div>
+                </a>
+                <a href="https://play.hbomax.com/" target="_blank" class="showcase-card fade-in">
+                    <img src="https://m.media-amazon.com/images/M/MV5BZGM1MzU5OGItYTVjNi00NGFmLWEzYmQtZWJhMjY4NzkyNmY1XkEyXkFqcGc@._V1_FMjpg_UY3750_.jpg" alt="Los Colorado" loading="lazy">
+                    <div class="showcase-card-content">
+                        <h4>Los Colorado</h4>
+                        <p>TV Series — HBO Max</p>
+                        <span class="role">Sound Designer / Mixer</span>
+                    </div>
+                </a>
+                <a href="https://play.hbomax.com/show/e0375dd6-9ef4-4d12-ac39-a4a115a535ec" target="_blank" class="showcase-card fade-in">
+                    <img src="https://m.media-amazon.com/images/M/MV5BYWZkYzYyMGUtZDVmOS00MjM2LThiNzEtZDY1ZmRmNTdiZTNmXkEyXkFqcGc@._V1_.jpg" alt="Las Bravas FC" loading="lazy">
+                    <div class="showcase-card-content">
+                        <h4>Las Bravas FC</h4>
+                        <p>TV Series — HBO Max</p>
+                        <span class="role">Re-recording Mixer</span>
+                    </div>
+                </a>
+                <a href="https://www.netflix.com/watch/81191755?trackId=284616272&tctx=0%2C1%2C257a831c-d2f1-4225-b499-ed239b1532ef%2C257a831c-d2f1-4225-b499-ed239b1532ef%7C%3DeyJwYWdlSWQiOiI1N2I2MGMxMS05M2Y2LTQzNGEtOGZiZS05YWVjMmI5YTAwZTgvMS8vdGhlIGZsb3JhLzAvMCIsImxvY2FsU2VjdGlvbklkIjoiMiJ9%2C%2C%2C%2C%2C%2CVideo%3A81134165%2CdetailsPagePlayButton" target="_blank" class="showcase-card fade-in">
+                    <img src="https://m.media-amazon.com/images/M/MV5BYWZiYjFmYjktMDFmNi00ZjZmLWI2NWMtNjVkY2M0OWI0YTBhXkEyXkFqcGc@._V1_.jpg" alt="The Florence Cassez Affair" loading="lazy">
+                    <div class="showcase-card-content">
+                        <h4>The Florence Cassez Affair</h4>
+                        <p>Documentary — Netflix</p>
+                        <span class="role">Sound Designer</span>
+                    </div>
+                </a>
+                <a href="https://www.disneyplus.com/es-419/home" target="_blank" class="showcase-card fade-in">
+                    <img src="https://m.media-amazon.com/images/M/MV5BYmQ1OTA1MWEtYzI5Zi00OGRjLTk2ZmYtZWY1ZmEzYzhjNTYzXkEyXkFqcGc@._V1_.jpg" alt="Toda la Sangre" loading="lazy">
+                    <div class="showcase-card-content">
+                        <h4>Toda la Sangre</h4>
+                        <p>TV Series — Disney+</p>
+                        <span class="role">Sound Designer</span>
+                    </div>
+                </a>
+            </div>
+            <div class="showcase-footer">
+                <a href="https://www.imdb.com/name/nm9565220/" target="_blank">View full filmography on IMDb →</a>
+            </div>
+        </div>
+
+        <!-- Short-Form Videos -->
+        <section class="band-section" id="short-form">
+            <div class="container">
+                <h2 class="fade-in">Short-Form Videos</h2>
+                <p class="band-description fade-in">Short form films and music videos I ideated and collaborated in</p>
+                <!--
+                    To add a video, copy one .album-card block.
+                    YouTube: thumbnail = https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg
+                    Other platforms: replace the .thumb-placeholder div with <img src="..." alt="..." loading="lazy">
+                -->
+                <div class="album-grid video-grid">
+
+                     <div class="album-card fade-in">
+                        <div class="album-card-image">
+                            <img src="https://i.vimeocdn.com/video/2233613374-ca6a90a361d6de072b710b3fd05b0ad36af94008a5aaf88f21894482c263e2cf-d_1280?region=us" alt="Have You Eaten Yet?" loading="lazy">
+                        </div>
+                        <div class="album-card-info">
+                            <h4>Have You Eaten Yet? - DUMBO Public Art Projection NYC</h4>
+                            <p class="card-role">Ideation/Production/Postproduction</p>
+                            <div class="platform-links">
+                                <a href="https://vimeo.com/reviews/07b0e870-5b20-46e5-9660-58ebb0e22834/videos/1252459774" target="_blank" rel="noopener" aria-label="Vimeo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.977 6.416c-.105 2.338-1.739 5.543-4.894 9.609-3.268 4.247-6.026 6.37-8.29 6.37-1.409 0-2.578-1.294-3.553-3.881L5.322 11.4C4.603 8.816 3.834 7.522 3.01 7.522c-.179 0-.806.378-1.881 1.132L0 7.197c1.185-1.044 2.351-2.084 3.501-3.128C5.08 2.701 6.266 1.984 7.055 1.91c1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.507.539 2.45 1.131 3.674 1.776 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.868 3.434-5.757 6.762-5.637 2.473.06 3.628 1.664 3.493 4.797l-.013.01z"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ABVI & ice: Podcast -->
+                    <div class="album-card fade-in">
+                        <div class="album-card-image">
+                            <img src="https://i.ytimg.com/vi/u6_sMhSeMHk/hqdefault.jpg" alt="ABVI & ice: Podcast" loading="lazy">
+                        </div>
+                        <div class="album-card-info">
+                            <h4>ABVI & ice: Podcast</h4>
+                            <p class="card-role">Ideation/Production/Postproduction</p>
+                            <div class="platform-links">
+                                <a href="https://youtu.be/u6_sMhSeMHk?si=5R-Z0TfaoRxgC-Uh" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.930.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PILSUM — LEAVE NO TRACE -->
+                    <div class="album-card fade-in">
+                        <div class="album-card-image">
+                            <img src="https://i.ytimg.com/vi/5Rzf6gGVp1s/hqdefault.jpg" alt="LEAVE NO TRACE" loading="lazy">
+                        </div>
+                        <div class="album-card-info">
+                            <h4>LEAVE NO TRACE</h4>
+                            <p class="card-role">Ideation/Production</p>
+                            <div class="platform-links">
+                                <a href="https://youtu.be/5Rzf6gGVp1s?si=lTZppRloe0woLi8O" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.930.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resistencia — Eres Lo Que Sueñas -->
+                    <div class="album-card fade-in">
+                        <div class="album-card-image">
+                            <img src="https://i.ytimg.com/vi/O39PskN4DzI/hqdefault.jpg" alt="Eres Lo Que Sueñas" loading="lazy">
+                        </div>
+                        <div class="album-card-info">
+                            <h4>Eres Lo Que Sueñas</h4>
+                            <p class="card-role">Performance/Production/Ideation</p>
+                            <div class="platform-links">
+                                <a href="https://www.youtube.com/watch?v=O39PskN4DzI" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.930.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Have You Eaten Yet? — Vimeo -->
+                   
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Media -->
+        <section class="band-section" id="social">
+            <div class="container">
+                <h2 class="fade-in">Social Media</h2>
+                <!-- Section description placeholder — edit or delete -->
+                <p class="band-description fade-in">Social Media accounts I run or have created content for.</p>
+                <div class="album-grid social-grid">
+                    <!-- Instagram: @dumbo.haveyoueatenyet — profile image goes in myImages/Social/dumbo.jpg -->
+                    <div class="album-card fade-in">
+                        <div class="album-card-image">
+                            <div class="thumb-placeholder">dumbo — have you eaten yet?</div>
+                            <img src="https://scontent-lga3-1.cdninstagram.com/v/t51.82787-19/658790936_18073063859289478_2616752343724844452_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=GBhaRCeG-VUXWzVAAKTl43hkklAkbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDQ1LkMzIn0%3D&_nc_ohc=KxONq09a8NwQ7kNvwGMZ5Zk&_nc_oc=AdpTPLVLfhI_yzRT9tB3Ducv2wbHbWhNR-I6wXjkqeM-_i4QoQg4m7-o6RIcgMJvnQXI4dEl6BEREFWBwq9MNa6N&_nc_zt=24&_nc_ht=scontent-lga3-1.cdninstagram.com&_nc_gid=P8lCBwBGydp6P0VVqrn80A&_nc_ss=7b7a8&_nc_rt=0&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQVNL1i9eypnYr9A7k_gALSBrhFUYyVSY94L__G3Ce74oA&oe=6B1768FE" alt="dumbo — have you eaten yet? profile" loading="lazy" onerror="this.remove()">
+                        </div>
+                        <div class="album-card-info">
+                            <h4>dumbo — have you eaten yet?</h4>
+                            <p class="card-role">@dumbo.haveyoueatenyet — Ideation / Production / Collaboration</p>
+                            <div class="platform-links">
+                                <a href="https://www.instagram.com/dumbo.haveyoueatenyet/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TikTok: @pilsummusic — profile image goes in myImages/Social/pilsum.jpg -->
+                    <div class="album-card fade-in">
+                        <div class="album-card-image">
+                            <div class="thumb-placeholder">PILSUM</div>
+                            <img src="https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/316733294_205591631886662_1228850837681409651_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=GG734BJG_S8I-LoAAHMO8X1TwQ0RbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=g6K0SR-7Q8IQ7kNvwF19u0t&_nc_oc=Adq-WwQhXjtQTeTRYCpjGZ6J6Ub0LaK2OBmvNQjIp3209TXoUUWJrQ8RU1nBduyT7_f0J4z-G5hl3okPEY9sVpUa&_nc_zt=24&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_ss=7b7a8&_nc_rt=0&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQXzUZTceX-kOk1kQh2aPNymjhaFTBjOCxgTSKzQRWQN-w&oe=6B175FA2" alt="PILSUM profile" loading="lazy" onerror="this.remove()">
+                        </div>
+                        <div class="album-card-info">
+                            <h4>PILSUM</h4>
+                            <p class="card-role">@pilsummusic — Ideation / Production / Collaboration</p>
+                            <div class="platform-links">
+                                <a href="https://www.tiktok.com/@pilsummusic" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instagram: @coldaw.app — profile image goes in myImages/Social/coldaw.jpg -->
+                    <div class="album-card fade-in">
+                        <div class="album-card-image">
+                            <div class="thumb-placeholder">COLDAW</div>
+                            <img src="https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/575915030_17845164573599709_4521041153688375867_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=GBbEUyLdJ14nFWY-ADuShMz59r0_bmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy45ODYuQzMifQ%3D%3D&_nc_ohc=6uC0LK6kqMAQ7kNvwHW2cQB&_nc_oc=AdqK5o8c5v_r21nj7bQvi9KjT48oZgbUyBc8JHQf2rnkMqG11SHVydwzs8qlzKu6Ns6c91DgFsRY7xf0njXrlnla&_nc_zt=24&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_gid=9sinn6eE6mPogXIVoYDtmw&_nc_ss=7b7a8&_nc_rt=0&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQXo6HwTWljp1Tpa4MBVyZil16dfSLq1eCSBw9tOZQIpKA&oe=6B177276" alt="COLDAW profile" loading="lazy" onerror="this.remove()">
+                        </div>
+                        <div class="album-card-info">
+                            <h4>COLDAW</h4>
+                            <p class="card-role">@coldaw.app — Ideation / Production / Collaboration</p>
+                            <div class="platform-links">
+                                <a href="https://www.instagram.com/coldaw.app/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instagram: @abvi.io — profile image goes in myImages/Social/abvi.jpg -->
+                    <div class="album-card fade-in">
+                        <div class="album-card-image">
+                            <div class="thumb-placeholder">ABVI</div>
+                            <img src="https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/472495224_611694231346083_4303964412194546103_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GHi0KRyj214pVSwCALdhx1rUwLo7bkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=k4s5ed-jb1YQ7kNvwEk37PW&_nc_oc=AdpaQh_HroeGF6wmkXxNKsCE-GvuH1Acq88-95RKiAd0v-wL3TRTA8nD66SMj0Frc9AqwD48roSetZ-wi6Z6Kgjd&_nc_zt=24&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_ss=7b7a8&_nc_rt=0&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQXlwdIzv_91ZZ_UqwKg4nbyg-rI9XtY7ToSyTw1Jlj4Xg&oe=6B177B60" alt="ABVI profile" loading="lazy" onerror="this.remove()">
+                        </div>
+                        <div class="album-card-info">
+                            <h4>ABVI</h4>
+                            <p class="card-role">@abvi.io — Ideation / Production</p>
+                            <div class="platform-links">
+                                <a href="https://www.instagram.com/abvi.io/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instagram: @resistenciamxr — profile image goes in myImages/Social/resistencia.jpg -->
+                    <div class="album-card fade-in">
+                        <div class="album-card-image">
+                            <div class="thumb-placeholder">Resistencia</div>
+                            <img src="https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/432579246_1079604023298738_6148053375631015940_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GK6iyBmyik7m5NUDAATAoKr4RVJVbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=po6ZjEtecnIQ7kNvwG0_EQr&_nc_oc=AdpmrRtVgM6-t2_oWryl14dQBxpkR2TjFXywbp26svvrBJR5n3nYSl7uM171DIeVvgFiQ9LGt9paRl5sEZL2OUWK&_nc_zt=24&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_ss=7b7a8&_nc_rt=0&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQV2rxi4LGrSZddd8n81A-oj8Qur1oSyPnw7Qia0d8W-vg&oe=6B1764E0" alt="Resistencia profile" loading="lazy" onerror="this.remove()">
+                        </div>
+                        <div class="album-card-info">
+                            <h4>Resistencia</h4>
+                            <p class="card-role">@resistenciamxr — Ideation / Collaboration</p>
+                            <div class="platform-links">
+                                <a href="https://www.instagram.com/resistenciamxr/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <div class="container">
+                <h2 class="fade-in">Skills & Technologies</h2>
+                <div class="skills-grid">
+                    <div class="skill-category fade-in">
+                        <h3>Audio & Sound</h3>
+                        <ul>
+                            <li>Pro Tools</li>
+                            <li>Ableton Live</li>
+                            <li>Logic Pro</li>
+                            <li>Sound Design</li>
+                            <li>Mixing & Mastering</li>
+                            <li>Foley Recording</li>
+                            <li>Field Recording</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category fade-in">
+                        <h3>Creative Coding</h3>
+                        <ul>
+                            <li>p5.js / Processing</li>
+                            <li>Arduino</li>
+                            <li>Max/MSP</li>
+                            <li>TouchDesigner</li>
+                            <li>JavaScript</li>
+                            <li>Python</li>
+                            <li>HTML/CSS</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category fade-in">
+                        <h3>Visual & 3D</h3>
+                        <ul>
+                            <li>Unity</li>
+                            <li>Unreal Engine</li>
+                            <li>Blender</li>
+                            <li>After Effects</li>
+                            <li>Premiere Pro</li>
+                            <li>Photoshop</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category fade-in">
+                        <h3>Hardware & Fabrication</h3>
+                        <ul>
+                            <li>Physical Computing</li>
+                            <li>MIDI Integration</li>
+                            <li>Sensor Systems</li>
+                            <li>Laser Cutting</li>
+                            <li>3D Printing</li>
+                            <li>Soldering</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p>&copy; 2026 Ivan Abogado. Crafted with curiosity for coding.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+    // Make card images clickable — opens the card's first link (same behavior as music.html)
+    document.querySelectorAll('.album-card').forEach(card => {
+        const link = card.querySelector('.platform-links a');
+        const imageDiv = card.querySelector('.album-card-image');
+        if (link && imageDiv && link.getAttribute('href') !== '#') {
+            imageDiv.style.cursor = 'pointer';
+            imageDiv.addEventListener('click', () => {
+                window.open(link.href, '_blank');
+            });
+        }
+    });
+    </script>
+</body>
+</html>
