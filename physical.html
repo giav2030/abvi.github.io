@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physical Interactive Art | Ivan Abogado</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbit&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/music.css">
+    <link rel="stylesheet" href="css/film.css">
+    <link rel="stylesheet" href="css/physical.css">
+</head>
+<body>
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+    <div id="p5-container"></div>
+
+    <div class="content-layer">
+        <!-- Navigation -->
+        <nav>
+            <div class="container">
+                <a href="index.html" class="logo">IVAN ABOGADO</a>
+                <div class="nav-links">
+                    <a href="index.html#about">About</a>
+                    <a href="index.html#work">Work</a>
+                    <a href="index.html#skills">Skills</a>
+                    <a href="index.html#contact">Contact</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="music-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="fade-in">Physical Interactive Art</h1>
+                    <!-- TODO: replace with your own subtitle -->
+                    <p class="subtitle fade-in">Physical interactive media that resonates through human-computer interaction</p>
+                </div>
+            </div>
+        </section>
+
+        <!--
+            HOW TO ADD A PROJECT: copy one <section class="band-section"> block and give it a unique id.
+            Photos: replace a <div class="thumb-placeholder"> with <img src="myImages/..." alt="..." loading="lazy">.
+            Videos: copy a card from the Short-Form Videos grid in film.html (thumbnail + platform link) into the doc-grid.
+            album-card-wide = spans two columns (good for the hero shot of each project).
+            album-card-photo = image only, no title/caption: delete the album-card-info block and add this class.
+        -->
+        <!-- Life in Terms of Sound -->
+        <section class="band-section" id="litos">
+            <div class="container">
+                <h2 class="fade-in">Life in Terms of Sound</h2>
+                <p class="project-meta fade-in">Interactive Installation — Ideation / Development / Fabrication</p>
+                <p class="band-description fade-in">An artistic and interactive piece that portrays the harmonic series through a wall of 11 strings. This wall represents the metaphor of growing up in life. As we grow up, life sounds consonant and easy as the first harmonics in the harmonic series. As we get old, life gets more complex in every sense, our thoughts, relationships, goals and so on, as the subsequent harmonics in the series. These strings are tuned with each harmonic of the harmonic series that will sound according to the presence of a person in front of each string. As people walk horizontally in front of the piece, the strings are triggered matching the motion in a harp-like way. Letting the audience hear the growing tonal complexity of life. The users would also interact with the piece by standing in front of a string and making it vibrate. More people could join and vibrate other strings creating new chords and harmonies.</p>
+                <p class="band-description fade-in">I had the honour to collaborate once more with Seungmin Yeon. Together, we made this crazy idea I got about representing life through the harmonic series a reality.</p>
+                <div class="album-grid doc-grid">
+                    <div class="album-card album-card-wide fade-in">
+                        <div class="album-card-image">
+                            <img src="myImages/LITOS.JPG" alt="Life in Terms of Sound" loading="lazy">
+                        </div>
+                        <!-- <div class="album-card-info">
+                            <h4>Life in Terms of Sound</h4>
+                            <p class="card-role">Ideation/Physical Computing/Fabrication/</p>
+                        </div> -->
+                    </div>
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <img src="myImages/PhysComp/DSC05821.jpg" alt="Life in Terms of Sound 2" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <img src="myImages/PhysComp/DSC05825.jpg" alt="Life in Terms of Sound 3" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <img src="myImages/PhysComp/DSC05870.jpg" alt="Life in Terms of Sound 3" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <img src="myImages/PhysComp/DSC06079.jpg" alt="Life in Terms of Sound 3" loading="lazy">
+                        </div>
+                    </div>                    
+                </div>
+                <h2 class="doc-subheading fade-in">Making Process</h2>
+                <div class="album-grid doc-grid process-grid">
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <video autoplay muted loop playsinline controls preload="metadata" aria-label="Life in Terms of Sound — making process 1">
+                                <source src="myImages/PhysComp/IMG_8060_small.mov" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <video autoplay muted loop playsinline controls preload="metadata" aria-label="Life in Terms of Sound — making process 2">
+                                <source src="myImages/PhysComp/IMG_8090_small.mov" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Title -->
+        <section class="band-section" id="granulator">
+            <div class="container">
+                <h2 class="fade-in">Granulator - WORK IN PROGRESS</h2>
+                <p class="project-meta fade-in">NIME - Ideation/Development/Fabrication</p>
+                <p class="band-description fade-in">Creating a granular synthesizer that serves as an extension of my guitar playing.</p>
+                <!-- <p class="band-description fade-in">Collaborators / credits placeholder.</p> -->
+                <div class="album-grid doc-grid">
+                    <div class="album-card album-card-wide fade-in">
+                        <div class="album-card-image">
+                            <img src="myImages/PhysComp/Granulator/IMG_6034_web.jpg" alt="Granulator" loading="lazy">
+                        </div>
+                    </div>
+                    <!-- <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <div class="thumb-placeholder">Photo</div>
+                        </div>
+                    </div>
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <div class="thumb-placeholder">Photo</div>
+                        </div>
+                    </div>
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <div class="thumb-placeholder">Photo</div>
+                        </div>
+                    </div>
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <div class="thumb-placeholder">Photo</div>
+                        </div>
+                    </div> -->
+                </div>
+                <h2 class="doc-subheading fade-in">Making Process</h2>
+                <!-- Replace each "Video" placeholder with:
+                     <video autoplay muted loop playsinline controls preload="metadata" aria-label="...">
+                         <source src="myImages/PhysComp/FILE.mov" type="video/mp4">
+                     </video> -->
+                <div class="album-grid doc-grid process-grid process-grid-vertical">
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <video autoplay muted loop playsinline controls preload="metadata" aria-label="Granulator — making process 1">
+                                <source src="myImages/PhysComp/Granulator/IMG_6042.mov" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <video autoplay muted loop playsinline controls preload="metadata" aria-label="Granulator — making process 2">
+                                <source src="myImages/PhysComp/Granulator/IMG_6047.mov" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Puffy Music Instrument -->
+        <section class="band-section" id="puffy">
+            <div class="container">
+                <h2 class="fade-in">Puffy Music Instrument</h2>
+                <p class="project-meta fade-in">Physical Computing — Ideation / Development</p>
+                <p class="band-description fade-in">The first exploration of making a music instrument along one of my best friends, Seungmin Yeon, who was in charge of the fabrication and the design. In this instrument, we explored different sensors like the use of a joystick, the arduino's IMU sensor and a linear potentiometer to come up with creative ways of playing music.</p>
+                <!-- <p class="band-description fade-in">Seungmin Yeon - Design and Fabrication</p> -->
+                <p class="band-description fade-in">More documentation comming soon...</p>
+                <div class="album-grid doc-grid">
+                    <div class="album-card album-card-wide fade-in">
+                        <div class="album-card-image">
+                            <img src="myImages/puff.jpg" alt="Puffy Music Instrument" loading="lazy">
+                        </div>
+                    </div>
+                    <!-- <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <div class="thumb-placeholder">Photo</div>
+                        </div>
+                    </div>
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <div class="thumb-placeholder">Photo</div>
+                        </div>
+                    </div>
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <div class="thumb-placeholder">Photo</div>
+                        </div>
+                    </div>
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <div class="thumb-placeholder">Photo</div>
+                        </div>
+                    </div> -->
+                </div>
+                <!-- <h2 class="doc-subheading fade-in">Making Process</h2> -->
+                <!-- Replace each "Video" placeholder with:
+                     <video autoplay muted loop playsinline controls preload="metadata" aria-label="...">
+                         <source src="myImages/PhysComp/FILE.mov" type="video/mp4">
+                     </video> -->
+                <!-- <div class="album-grid doc-grid process-grid">
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <div class="thumb-placeholder">Video</div>
+                        </div>
+                    </div>
+                    <div class="album-card album-card-photo fade-in">
+                        <div class="album-card-image">
+                            <div class="thumb-placeholder">Video</div>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <div class="container">
+                <h2 class="fade-in">Skills & Technologies</h2>
+                <div class="skills-grid">
+                    <div class="skill-category fade-in">
+                        <h3>Audio & Sound</h3>
+                        <ul>
+                            <li>Pro Tools</li>
+                            <li>Ableton Live</li>
+                            <li>Logic Pro</li>
+                            <li>Sound Design</li>
+                            <li>Mixing & Mastering</li>
+                            <li>Foley Recording</li>
+                            <li>Field Recording</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category fade-in">
+                        <h3>Creative Coding</h3>
+                        <ul>
+                            <li>p5.js / Processing</li>
+                            <li>Arduino</li>
+                            <li>Max/MSP</li>
+                            <li>TouchDesigner</li>
+                            <li>JavaScript</li>
+                            <li>Python</li>
+                            <li>HTML/CSS</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category fade-in">
+                        <h3>Visual & 3D</h3>
+                        <ul>
+                            <li>Unity</li>
+                            <li>Unreal Engine</li>
+                            <li>Blender</li>
+                            <li>After Effects</li>
+                            <li>Premiere Pro</li>
+                            <li>Photoshop</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category fade-in">
+                        <h3>Hardware & Fabrication</h3>
+                        <ul>
+                            <li>Physical Computing</li>
+                            <li>MIDI Integration</li>
+                            <li>Sensor Systems</li>
+                            <li>Laser Cutting</li>
+                            <li>3D Printing</li>
+                            <li>Soldering</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p>&copy; 2026 Ivan Abogado. Crafted with curiosity for coding.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+    <!-- Lightbox: click a documentation photo to view it full screen -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <img src="" alt="">
+        <p></p>
+    </div>
+    <script>
+    (() => {
+        const box = document.getElementById('lightbox');
+        const boxImg = box.querySelector('img');
+        const boxCap = box.querySelector('p');
+        document.querySelectorAll('.doc-grid .album-card-image img').forEach(img => {
+            img.addEventListener('click', () => {
+                const card = img.closest('.album-card');
+                // Video cards (with a platform link) open the video instead of the lightbox
+                const link = card.querySelector('.platform-links a');
+                if (link && link.getAttribute('href') !== '#') { window.open(link.href, '_blank'); return; }
+                boxImg.src = img.src;
+                boxImg.alt = img.alt;
+                boxCap.textContent = card.querySelector('h4')?.textContent || img.alt || '';
+                box.classList.add('open');
+                box.setAttribute('aria-hidden', 'false');
+            });
+        });
+        const close = () => { box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); };
+        box.addEventListener('click', close);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    })();
+    </script>
+</body>
+</html>

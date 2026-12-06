@@ -377,8 +377,23 @@ document.querySelectorAll('.showcase-track').forEach(track => {
     let startX;
     let scrollLeft;
 
+    let moved = false;
+
+    // Stop the browser's native image/link drag so it doesn't fight the carousel drag
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+
+    // If the mouse was dragged, don't treat the release as a click on a card
+    track.addEventListener('click', (e) => {
+        if (moved) {
+            e.preventDefault();
+            e.stopPropagation();
+            moved = false;
+        }
+    }, true);
+
     track.addEventListener('mousedown', (e) => {
         isDown = true;
+        moved = false;
         track.style.cursor = 'grabbing';
         startX = e.pageX - track.offsetLeft;
         scrollLeft = track.scrollLeft;
@@ -399,6 +414,7 @@ document.querySelectorAll('.showcase-track').forEach(track => {
         e.preventDefault();
         const x = e.pageX - track.offsetLeft;
         const walk = (x - startX) * 2;
+        if (Math.abs(x - startX) > 5) moved = true;
         track.scrollLeft = scrollLeft - walk;
     });
 

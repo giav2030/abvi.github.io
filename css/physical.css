@@ -1,0 +1,125 @@
+/* ================================== */
+/* Physical Interactive Art Page      */
+/* (builds on music.css + film.css)   */
+/* ================================== */
+
+/* Project meta line under each project title */
+.project-meta {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: -0.5rem 0 1.5rem;
+}
+
+/* Project descriptions span the full container width (overrides the global p max-width: 600px) */
+.band-section .band-description {
+    max-width: none;
+}
+
+/* Documentation grid: 4:3 photos, first item can be wide (album-card-wide) */
+.doc-grid .album-card-image {
+    aspect-ratio: 4 / 3;
+}
+.doc-grid .album-card-wide .album-card-image {
+    aspect-ratio: 8 / 3;
+}
+.doc-grid .album-card-image img {
+    cursor: zoom-in;
+}
+.doc-grid .album-card-info h4 {
+    margin-bottom: 0.4rem;
+}
+.doc-grid .card-role {
+    margin: 0;
+}
+
+/* Photo-only card (no title/caption): same size and position as a normal card,
+   but the image fills the whole card instead of leaving empty space below it.
+   Usage: <div class="album-card album-card-photo fade-in"><div class="album-card-image"><img ...></div></div> */
+.album-card-photo {
+    display: flex;
+    flex-direction: column;
+}
+.album-card-photo .album-card-image {
+    flex: 1;
+}
+.album-card-photo .album-card-image img,
+.album-card-photo .album-card-image .thumb-placeholder {
+    position: absolute;
+    inset: 0;
+}
+
+/* Sub-heading inside a project (e.g. "Making Process") */
+.doc-subheading {
+    margin-top: 4rem;
+}
+
+/* Process videos: two 16:9 clips side by side */
+.process-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+.process-grid .album-card-image {
+    aspect-ratio: 16 / 9;
+}
+/* Vertical (phone) clips: 9:16 cards, side by side, centered */
+.process-grid-vertical {
+    grid-template-columns: repeat(2, minmax(0, 360px));
+    justify-content: center;
+}
+.process-grid-vertical .album-card-image {
+    aspect-ratio: 9 / 16;
+}
+.album-card-photo .album-card-image video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000;
+}
+
+@media (max-width: 900px) {
+    .doc-grid .album-card-wide .album-card-image { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 600px) {
+    .process-grid { grid-template-columns: 1fr; }
+    .process-grid-vertical { grid-template-columns: minmax(0, 360px); }
+    .doc-subheading { margin-top: 3rem; }
+}
+
+/* Lightbox for documentation photos */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    cursor: zoom-out;
+}
+.lightbox.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.lightbox img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+.lightbox p {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    max-width: none;
+    text-align: center;
+}
